@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { projects } from "../../data/projects";
-import { ProjectCard } from "../projects/PortfolioProjectCard";
+import { ProjectCarousel } from "../projects/ProjectCarousel";
 import { featuredSlugs } from "../../data/featuredProjects";
 import { GithubActivity } from "../../sections/GithubActivity/GithubActivity";
+import { SpotifyNowPlaying } from "../spotify/SpotifyNowPlaying";
 export function TactileGrid() {
   return (
     <>
@@ -16,16 +17,21 @@ export function TactileGrid() {
             All projects ↗
           </Link>
         </div>
-        <div className="featured-grid">
-          {featuredSlugs
-            .map((slug) => projects.find((p) => p.slug === slug))
-            .filter((p) => p !== undefined)
-            .map((project) => (
-              <ProjectCard key={project.id} project={project} featured />
-            ))}
-        </div>
+        <ProjectCarousel title="Featured projects & more" projects={[
+          ...featuredSlugs.flatMap(slug => projects.filter(project => project.slug === slug)),
+          ...projects.filter(project => !featuredSlugs.includes(project.slug)),
+        ]} />
       </section>
       <GithubActivity />
+      <section id="listening" className="section" aria-labelledby="listening-title">
+        <div className="section-heading-row">
+          <div>
+            <p className="eyebrow">Currently listening</p>
+            <h2 id="listening-title">On rotation right now.</h2>
+          </div>
+        </div>
+        <SpotifyNowPlaying />
+      </section>
       <section className="home-background section">
         <div>
           <p className="eyebrow">A little background</p>

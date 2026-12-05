@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import type { Project } from "../../types";
+import { ProjectDemo } from './ProjectDemo';
 const projectName = (project: Project) => project.title.split(" — ")[0];
 export function ProjectLinks({ project }: { project: Project }) {
   const isRepo =
@@ -43,6 +44,7 @@ export function ProjectCard({
 }) {
   return (
     <article className={`project-card ${featured ? "featured-card" : ""}`}>
+      <ProjectDemo slug={project.slug}>
       <Link
         to={`/projects/${project.slug}`}
         className="project-image"
@@ -77,6 +79,7 @@ export function ProjectCard({
           <span>Explore the implementation →</span>
         )}
       </Link>
+      </ProjectDemo>
       <div className="project-card-body">
         <div className="project-meta">
           <span>{project.category}</span>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { projects } from "../data/projects";
-import { ProjectCard } from "../components/projects/PortfolioProjectCard";
+import { ProjectCarousel } from "../components/projects/ProjectCarousel";
 import { featuredSlugs } from "../data/featuredProjects";
 export function Projects() {
   const [category, setCategory] = useState("All");
@@ -68,11 +68,7 @@ export function Projects() {
         {visible.length} {visible.length === 1 ? "project" : "projects"}
       </p>
       {visible.length ? (
-        <div className="projects-grid">
-          {visible.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+        <ProjectCarousel key={visible.map(project => project.id).join(',')} projects={visible} />
       ) : (
         <div className="empty-state">
           <h2>No projects matched.</h2>
